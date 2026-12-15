@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="박주혁의 포트폴리오">
+  <title>박주혁 — 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#17181d;--muted:#777985;--paper:#f2f0eb;--lime:#d9ff43;--violet:#8b83ff;--card:#fff;--line:rgba(23,24,29,.12)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Manrope","Noto Sans KR",sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+    a{color:inherit;text-decoration:none}button{font:inherit}::selection{background:var(--lime)}
+    .noise{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .nav{position:fixed;z-index:50;top:18px;left:50%;transform:translateX(-50%);width:min(1120px,calc(100% - 36px));height:64px;padding:8px 10px 8px 16px;border:1px solid rgba(255,255,255,.6);border-radius:16px;background:rgba(247,246,242,.82);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;font-size:14px}.brand span{color:#9699a5}.nav-links{display:flex;align-items:center;gap:4px}.nav-links a{padding:10px 13px;border-radius:9px;font-size:12px;font-weight:700}.nav-links a:hover{background:#fff}.nav-contact{background:var(--ink)!important;color:#fff!important}
+    .hero{min-height:760px;height:100vh;max-height:900px;position:relative;padding:150px max(24px,calc((100vw - 1120px)/2)) 54px;display:grid;grid-template-columns:1fr 420px;align-items:center;overflow:hidden}
+    .hero-copy{position:relative;z-index:3}.kicker{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.12em}.kicker i{width:8px;height:8px;border-radius:50%;background:#79d89e;box-shadow:0 0 0 5px rgba(121,216,158,.16)}
+    .hero h1{margin:28px 0 22px;font-size:clamp(58px,7vw,104px);line-height:.94;letter-spacing:-.075em}.hero h1 em{display:block;font-style:normal;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+    .hero-role{display:flex;gap:10px;flex-wrap:wrap}.role-pill{border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.55);padding:10px 14px;font-size:12px;font-weight:700}.hero-role .role-pill:last-child{background:var(--lime);border-color:var(--lime)}
+    .hero-links{display:flex;align-items:center;gap:18px;margin-top:34px}.hero-links a{font-size:13px;font-weight:800}.hero-links a:first-child{height:48px;border-radius:10px;background:var(--ink);color:#fff;padding:0 18px;display:flex;align-items:center}.hero-links a:first-child::after{content:"↗";margin-left:14px}
+    .orb-stage{height:480px;position:relative;perspective:900px}.orb{position:absolute;width:350px;height:350px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-12deg);border-radius:48% 52% 57% 43%/48% 43% 57% 52%;background:radial-gradient(circle at 32% 25%,#fff 0 3%,#aaa5ff 15%,#7770ed 39%,#3d3a87 66%,#17181d 100%);box-shadow:30px 38px 80px rgba(75,66,145,.28),inset -28px -32px 50px rgba(22,22,48,.35);animation:morph 8s ease-in-out infinite}.orb::before{content:"";position:absolute;inset:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);transform:rotateX(68deg) rotateZ(18deg)}.orb::after{content:"박";position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.78);font-size:92px;font-weight:800}
+    @keyframes morph{0%,100%{border-radius:48% 52% 57% 43%/48% 43% 57% 52%;transform:translate(-50%,-50%) rotate(-12deg)}50%{border-radius:58% 42% 43% 57%/42% 58% 42% 58%;transform:translate(-50%,-52%) rotate(8deg)}}
+    .ring{position:absolute;inset:50%;width:430px;height:160px;border:1px solid rgba(23,24,29,.22);border-radius:50%;transform:translate(-50%,-50%) rotate(-18deg);z-index:-1}.float-tag{position:absolute;border-radius:12px;background:#fff;box-shadow:0 12px 35px rgba(23,24,29,.09);padding:12px 14px;font-size:11px;font-weight:800}.float-tag.one{right:-5px;top:95px}.float-tag.two{left:-5px;bottom:105px}.float-tag b{display:block;margin-top:3px;font-size:16px}
+    .ticker{height:55px;background:var(--lime);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);display:flex;align-items:center;overflow:hidden}.ticker-track{display:flex;width:max-content;animation:ticker 18s linear infinite}.ticker span{font-size:13px;font-weight:800;padding-right:40px;white-space:nowrap}.ticker span::after{content:"✦";margin-left:40px}@keyframes ticker{to{transform:translateX(-50%)}}
+    .section{padding:110px max(24px,calc((100vw - 1120px)/2))}.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:38px}.section-head h2{margin:8px 0 0;font-size:clamp(38px,5vw,68px);line-height:1;letter-spacing:-.055em}.section-no{font-size:11px;font-weight:800;color:var(--muted)}
+    .principles{background:#1d1e23;color:#fff}.principles .section-no{color:#a5a7b1}.principles-grid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(255,255,255,.16)}.principle{min-height:360px;padding:24px 22px;border-right:1px solid rgba(255,255,255,.16);position:relative;transition:.35s}.principle:first-child{border-left:1px solid rgba(255,255,255,.16)}.principle:hover{background:var(--lime);color:var(--ink);transform:translateY(-10px)}.principle b{font-size:11px;color:#aeb0ba}.principle:hover b{color:var(--ink)}.principle h3{font-size:24px;line-height:1.15;margin:100px 0 18px;letter-spacing:-.04em}.principle p{font-size:12px;line-height:1.75;color:#adafb8}.principle:hover p{color:#45474f}.principle .mark{position:absolute;right:18px;top:18px;width:34px;height:34px;border:1px solid rgba(255,255,255,.22);border-radius:50%;display:grid;place-items:center}
+    .projects{background:var(--paper)}.project-list{display:grid;gap:18px}.project{min-height:480px;border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;grid-template-columns:.9fr 1.1fr;overflow:hidden}.project:nth-child(even){grid-template-columns:1.1fr .9fr}.project:nth-child(even) .project-visual{order:2}.project-info{padding:44px;display:flex;flex-direction:column}.project-num{font-size:11px;font-weight:800;color:var(--muted)}.project-info h3{font-size:clamp(32px,4vw,52px);line-height:1.02;letter-spacing:-.055em;margin:80px 0 18px}.project-info p{max-width:430px;font-size:13px;line-height:1.75;color:var(--muted)}.project-meta{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}.project-meta span{border:1px solid var(--line);border-radius:999px;padding:8px 10px;font-size:10px;font-weight:800}.project-visual{min-height:480px;position:relative;display:grid;place-items:center;background:#dedbec;overflow:hidden}.project:nth-child(2) .project-visual{background:#dce9df}.project:nth-child(3) .project-visual{background:#efe2d5}.screen{width:min(72%,430px);height:300px;border:10px solid #24252b;border-radius:18px;background:#f8f8fa;box-shadow:0 35px 60px rgba(23,24,29,.18);transform:rotate(-5deg);padding:24px}.screen-head{display:flex;gap:5px}.screen-head i{width:7px;height:7px;border-radius:50%;background:#bbb}.screen-main{height:210px;margin-top:16px;border-radius:8px;background:linear-gradient(135deg,#b8b2ff,#eeeaff);display:grid;place-items:center}.screen-main strong{font-size:44px;color:#fff}.project:nth-child(2) .screen-main{background:linear-gradient(135deg,#74c39a,#e5f3ea)}.project:nth-child(3) .screen-main{background:linear-gradient(135deg,#db9f68,#fff1de)}
+    .about{background:var(--lime);display:grid;grid-template-columns:.75fr 1.25fr}.about .section-head{margin:0}.about h2{font-size:clamp(44px,6vw,82px)}.about-text{font-size:clamp(20px,2.4vw,34px);line-height:1.5;letter-spacing:-.03em}.about-text strong{font-weight:800}.about-details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:50px}.detail{border-top:1px solid rgba(23,24,29,.35);padding-top:12px;font-size:11px}.detail strong{display:block;font-size:14px;margin-top:7px}
+    .contact{min-height:520px;background:#17181d;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}.contact h2{font-size:clamp(48px,7vw,94px);line-height:.95;letter-spacing:-.07em;margin:0 0 34px}.contact h2 em{font-style:normal;color:var(--lime)}.contact-email{height:56px;border-radius:12px;background:#fff;color:var(--ink);display:flex;align-items:center;padding:0 18px;font-size:14px;font-weight:800}.contact-email::after{content:"↗";margin-left:30px}.socials{display:flex;gap:18px;margin-top:28px}.socials a{font-size:11px;color:#aaaeb9}.footer{height:72px;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1120px)/2));font-size:10px;color:#858894}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+    @media(max-width:900px){.nav-links a:not(.nav-contact){display:none}.hero{height:auto;min-height:760px;grid-template-columns:1fr;padding-top:125px}.hero h1{font-size:64px}.orb-stage{position:absolute;right:-100px;bottom:-20px;width:420px;height:420px;opacity:.72}.hero-copy{z-index:4}.principles-grid{grid-template-columns:1fr}.principle{min-height:220px;border-left:1px solid rgba(255,255,255,.16)}.principle h3{margin:45px 0 12px}.project,.project:nth-child(even){grid-template-columns:1fr}.project:nth-child(even) .project-visual{order:0}.project-info{min-height:380px;padding:30px}.project-visual{min-height:390px}.about{grid-template-columns:1fr}.about-details{grid-template-columns:1fr 1fr 1fr}}
+    @media(max-width:560px){.nav{width:calc(100% - 24px)}.hero{padding-left:18px;padding-right:18px}.hero h1{font-size:48px}.orb-stage{width:340px;height:340px;right:-140px}.orb{width:280px;height:280px}.float-tag.two{display:none}.section{padding:82px 18px}.section-head{align-items:flex-start}.principles-grid{border:0}.principle{border:1px solid rgba(255,255,255,.16)!important;margin-bottom:8px}.project-info h3{margin-top:50px}.project-visual{min-height:330px}.screen{height:220px}.screen-main{height:140px}.about-details{grid-template-columns:1fr}.contact-email{max-width:calc(100vw - 36px)}.footer{padding:0 18px}}
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <nav class="nav">
+    <a class="brand" href="#top">박주혁 <span>포트폴리오</span></a>
+    <div class="nav-links">
+      <a href="#principles">원칙</a>
+      <a href="#projects">프로젝트</a>
+      <a href="#about">소개</a>
+      <a class="nav-contact" href="#contact">연락하기</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="kicker"><i></i> 미림마이스터고 뉴미디어 소프트웨어과 재학중</div>
+        <h1>박주혁<em>주혁 PARK</em></h1>
+        <div class="hero-role"><span class="role-pill">React 개발자</span><span class="role-pill">TypeScript</span><span class="role-pill">웹 서비스 빌더</span></div>
+        <div class="hero-links"><a href="#projects">프로젝트 보기</a><a href="#about">소개 보기</a></div>
+      </div>
+      <div class="orb-stage" id="orbStage" aria-hidden="true"><div class="ring"></div><div class="orb"></div><div class="float-tag one">핵심 가치<b>신뢰성</b></div><div class="float-tag two">작업 방식<b>빌더형</b></div></div>
+    </section>
+
+    <div class="ticker"><div class="ticker-track" aria-hidden="true"><span>문제의 본질을 찾습니다</span><span>기록하고 측정합니다</span><span>지속 가능한 구조를 만듭니다</span><span>함께 더 나은 서비스를 만듭니다</span><span>문제의 본질을 찾습니다</span><span>기록하고 측정합니다</span><span>지속 가능한 구조를 만듭니다</span><span>함께 더 나은 서비스를 만듭니다</span></div></div>
+
+    <section class="section principles" id="principles">
+      <div class="section-head"><div><span class="section-no">01 / 원칙</span><h2>일하는 방식</h2></div></div>
+      <div class="principles-grid">
+        <article class="principle reveal"><span class="mark">01</span><b>01</b><h3>빠르게,<br>정확하게</h3><p>작은 단위로 검증하고 명확한 기준을 세워 불필요한 시행착오를 줄입니다.</p></article>
+        <article class="principle reveal"><span class="mark">02</span><b>02</b><h3>본질을<br>찾습니다</h3><p>현상을 나열하기보다 문제의 원인을 분리하고 가장 중요한 가치를 먼저 해결합니다.</p></article>
+        <article class="principle reveal"><span class="mark">03</span><b>03</b><h3>체계로<br>신뢰합니다</h3><p>관문과 테스트를 통해 개인의 기억이 아닌 반복 가능한 구조로 품질을 관리합니다.</p></article>
+        <article class="principle reveal"><span class="mark">04</span><b>04</b><h3>기록을<br>쌓습니다</h3><p>선택의 이유와 실패를 문서로 남겨 다음 작업의 출발점을 더 단단하게 만듭니다.</p></article>
+        <article class="principle reveal"><span class="mark">05</span><b>05</b><h3>계속<br>바꿉니다</h3><p>측정 가능한 결과를 기준 삼아 현재의 방식도 더 나은 방법으로 지속 개선합니다.</p></article>
+      </div>
+    </section>
+
+    <section class="section projects" id="projects">
+      <div class="section-head"><div><span class="section-no">02 / 대표 작업</span><h2>대표 프로젝트</h2></div></div>
+      <div class="project-list">
+        <article class="project reveal"><div class="project-info"><span class="project-num">프로젝트 01</span><h3>오답노트<br>웹 서비스</h3><p>React와 TypeScript로 오답 관리, 복습, 사진 첨부와 커뮤니티 기능을 구현한 개인 학습 도구입니다.</p><div class="project-meta"><span>React</span><span>TypeScript</span><span>오답 관리</span></div></div><div class="project-visual"><div class="screen"><div class="screen-head"><i></i><i></i><i></i></div><div class="screen-main"><strong>01</strong></div></div></div></article>
+        <article class="project reveal"><div class="project-info"><span class="project-num">프로젝트 02</span><h3>인터랙티브<br>포트폴리오</h3><p>다이나믹한 화면 구성과 반응형 경험을 위해 React와 TypeScript 기반으로 직접 설계한 웹 프로젝트입니다.</p><div class="project-meta"><span>React</span><span>TypeScript</span><span>반응형 UI</span></div></div><div class="project-visual"><div class="screen"><div class="screen-head"><i></i><i></i><i></i></div><div class="screen-main"><strong>02</strong></div></div></div></article>
+        <article class="project reveal"><div class="project-info"><span class="project-num">프로젝트 03</span><h3>사용자 중심<br>웹 애플리케이션</h3><p>공통 컴포넌트와 타입 안전성을 중심으로 실제 사용 흐름을 고려해 만든 웹 애플리케이션입니다.</p><div class="project-meta"><span>React</span><span>TypeScript</span><span>컴포넌트 설계</span></div></div><div class="project-visual"><div class="screen"><div class="screen-head"><i></i><i></i><i></i></div><div class="screen-main"><strong>03</strong></div></div></div></article>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-head"><div><span class="section-no">03 / 소개</span><h2>소개</h2></div></div>
+      <div><div class="about-text">미림마이스터고 뉴미디어 소프트웨어과에서 React와 TypeScript를 주로 공부하고 있습니다. 사용자에게 편리한 경험을 만드는 웹 서비스를 만들며, 구현 과정과 기술적 선택을 <strong>더 나은 구조로 개선</strong>해 나갑니다.</div><div class="about-details"><div class="detail">학교<strong>미림마이스터고</strong></div><div class="detail">학과<strong>뉴미디어 소프트웨어과</strong></div><div class="detail">주요 기술<strong>React · TypeScript</strong></div></div></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>함께 이야기해요.<br><em>편하게 연락주세요.</em></h2>
+      <a class="contact-email" href="mailto:hello@example.com">hello@example.com</a>
+      <div class="socials"><a href="#" aria-label="GitHub">GitHub ↗</a><a href="#" aria-label="LinkedIn">LinkedIn ↗</a><a href="#" aria-label="Blog">Blog ↗</a></div>
+    </section>
+  </main>
+  <footer class="footer"><span>박주혁 · 주혁 PARK</span><span>© 2026 모든 권리 보유</span></footer>
+
+  <script>
+    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add("show")})},{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+    const stage=document.getElementById("orbStage"),orb=stage.querySelector(".orb");
+    stage.addEventListener("mousemove",e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;orb.style.transform=`translate(calc(-50% + ${x*16}px),calc(-50% + ${y*16}px)) rotate(${x*18-12}deg)`});
+    stage.addEventListener("mouseleave",()=>orb.style.transform="");
+  </script>
+</body>
+</html>
